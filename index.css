@@ -1,0 +1,166 @@
+:root {
+            --panel-bg: #f4f4f9;
+            --border-color: #d1d1d1;
+            --accent-color: #4a90e2;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Settings Panel Styles */
+        .settings-panel {
+            width: 300px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .settings-panel h2 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: #333;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="number"], input[type="file"] {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* Map Display Styles */
+        .map-show {
+    flex-grow: 1;
+    background-color: #e5e5e5;
+    position: relative; /* Crucial for absolute positioning of the canvas */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#map-preview {
+    display: none;
+    max-width: 100%;
+    max-height: 100%;
+    z-index: 1;
+}
+
+#grid-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Allows you to still click/interact with the image if needed */
+    display: none;
+    z-index: 2;
+}
+
+        .placeholder-text {
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Custom Terrain Form Styles */
+        .custom-terrain-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #pipette-btn {
+            padding: 5px 8px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        #pipette-btn.active {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .terrain-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .terrain-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .terrain-item:last-child {
+            border-bottom: none;
+        }
+
+        .terrain-item .color-box {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #ccc;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+            border-radius: 2px;
+        }
+
+        .terrain-item button {
+            background: #ff4d4f;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        body.pipette-mode #map-preview {
+            cursor: crosshair;
+        }
+
+

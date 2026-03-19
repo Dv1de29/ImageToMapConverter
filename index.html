@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terrain Map Processor</title>
+    <link rel="stylesheet" href="index.css">
+    <script defer src="index.js"></script>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <aside class="settings-panel">
+            <h2>Map Settings</h2>
+
+            <div class="input-group">
+                <label for="map-upload">Upload Map Image</label>
+                <input type="file" id="map-upload" accept="image/*">
+            </div>
+
+            <hr style="width:100%; border:0; border-top:1px solid #ddd;">
+
+            <div class="input-group">
+                <label for="width-input">Display Width (px)</label>
+                <input type="number" id="width-input" placeholder="e.g. 800" value="10">
+            </div>
+
+            <div class="input-group">
+                <label for="height-input">Display Height (px)</label>
+                <input type="number" id="height-input" placeholder="e.g. 600" value="10">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="render-grid">
+                <label for="render-grid">Show Terrain Grid</label>
+            </div>
+
+            <hr style="width:100%; border:0; border-top:1px solid #ddd;">
+
+            <div class="custom-terrain-form">
+                <h3 style="margin: 0; font-size: 1rem;">Custom Terrain Colors</h3>
+                <div class="input-group" style="flex-direction: row; align-items: center; justify-content: space-between;">
+                    <label for="terrain-char">Char:</label>
+                    <input type="text" id="terrain-char" maxlength="1" style="width: 30px; text-transform: uppercase; text-align: center;">
+                    <button id="pipette-btn" title="Pick color from map">🖌️ Pipette</button>
+                    <div id="color-preview" style="width: 24px; height: 24px; border: 1px solid #ccc; background-color: #fff; border-radius: 4px;"></div>
+                </div>
+                <button id="add-terrain-btn" style="padding: 8px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Add Terrain mapping</button>
+                <ul id="terrain-list" class="terrain-list"></ul>
+            </div>
+
+            <button id="export-btn"
+                style="margin-top: auto; padding: 10px; background: var(--accent-color); color: white; border: none; border-radius: 4px; cursor: pointer;">
+                Export TXT
+            </button>
+        </aside>
+
+        <section class="map-show" id="map-container">
+            <p class="placeholder-text" id="placeholder">Upload a map to begin...</p>
+            <img src="#" alt="Map Preview" id="map-preview">
+            <canvas id="grid-canvas"></canvas>
+        </section>
+    </div>
+</body>
+
+</html>
